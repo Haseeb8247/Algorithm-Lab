@@ -1,19 +1,39 @@
-numbers=[]
-print("----------------------------------------------\n----------------------------------------------")
-print("-------------Bubble Sort explorer--------------")
-print("----------------------------------------------\n----------------------------------------------")
-while True:
+def main():
+    while True:
+        menu()
+        choice=int(input("Enter your choice"))
+        if choice == 1:
+            bubble_sort()
+        elif choice ==2:
+            about()
+            
+        elif choice == 3:
+            print("thanks for using Algorithm Lab")
+            break
+def menu():
+    print("----------------------------------------------\n----------------------------------------------")
+    print("-------------Bubble Sort explorer--------------")
+    print("----------------------------------------------\n----------------------------------------------")
     print("1.Start Bubble Sort")
     print("2.About Bubble Sort")
     print("3.Exit")
-    choice=int(input("Enter your choice"))
-    if choice == 1:
+def about():
+    print("""
+Bubble Sort is the simplest comparison-based sorting algorithm that works by
+repeatedly swapping adjacent elements if they are in the wrong order.
+
+The algorithm gets its name because smaller or larger elements "bubble" up
+to their correct positions at the end of each pass, much like air bubbles
+rising in water.
+""")
+def bubble_sort():
+        numbers=[]
         print("=============starting Bubble sort==========")
         count=int(input("how many numbers ?"))
         for i in range(count):
             number=int(input(f"enter number {i+1}:"))
             numbers.append(number)
-        orignal_list = numbers.copy()
+        original_list = numbers.copy()
         comparisons=0
         swaps=0
         for i in range(len(numbers)-1):
@@ -28,21 +48,18 @@ while True:
                     swapped=True
                     print("swap done")
                     print(numbers,"\n")
-            if swapped==False:
+            if not swapped:
                 break
             print(f"after pass {i+1} list is :",numbers)
         print("----------------------------------------------\n----------------------------------------------")
         print("-------------Bubble Sort Summary--------------")
         print("----------------------------------------------\n----------------------------------------------")
-        print("orignal_list", orignal_list)
-        print("sorted_list",numbers)
+        print("Original_List", original_list)
+        print("Sorted_List",numbers)
 
         print("----------\n----------","\n Total Comparisons :",comparisons)
         print("----------\n----------","\n Total Swaps :",swaps)
-    
-    if choice ==2:
-        print("the bubble sort is sorting algorthm which sorts the numbers in ascending order")
-        break
-    if choice == 3:
-        print("thanks for using Algorithm Lab")
-        break
+
+
+main()
+
